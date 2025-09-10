@@ -1,0 +1,240 @@
+import React from "react";
+
+// Reimagining Spaces Refresh - Single-file React component
+// Tailwind CSS is assumed to be available globally in the project
+// Uses Framer Motion for subtle animations and shadcn/ui import patterns (components may be swapped if not installed)
+
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card"; // optional - keep if your project uses shadcn/ui
+import { Button } from "@/components/ui/button"; // optional - replace with <button> if not available
+
+export default function ReimaginingSpacesRefresh() {
+  const services = [
+    {
+      title: "Mini Refresh",
+      price: "$250",
+      hours: "2 hours",
+      desc: "Quick consult for paint, layout, or styling advice. Includes follow-up notes and a shopping list.",
+    },
+    {
+      title: "Room Redesign",
+      price: "$600",
+      hours: "5 hours",
+      desc: "Mood board, furniture layout, and curated sourcing list for one room.",
+    },
+    {
+      title: "Renovation Selections",
+      price: "$1,000",
+      hours: "8–10 hours",
+      desc: "Finish and material selections for kitchens, baths, or laundry rooms with a contractor-friendly selections sheet.",
+    },
+    {
+      title: "Pre-Sale Prep",
+      price: "$400–$600",
+      hours: "3–5 hours",
+      desc: "Priority updates and staging guidance to maximize appeal and ROI for sellers.",
+    },
+    {
+      title: "Virtual Design Session",
+      price: "$150",
+      hours: "1 hour",
+      desc: "Remote design advice via video call and a follow-up mood board.",
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-neutral-50 text-neutral-900">
+      {/* Header */}
+      <header className="bg-white shadow-sm sticky top-0 z-40">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-amber-400 via-amber-300 to-white flex items-center justify-center shadow">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-7 h-7 text-white">
+                <path fill="currentColor" d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5L12 2z" />
+              </svg>
+            </div>
+            <div>
+              <h1 className="text-lg font-semibold">Reimagining Spaces Refresh</h1>
+              <p className="text-sm text-neutral-500">Design for real life, made simple.</p>
+            </div>
+          </div>
+
+          <nav className="hidden md:flex gap-6 items-center">
+            <a href="#services" className="text-sm hover:text-amber-600">Services</a>
+            <a href="#portfolio" className="text-sm hover:text-amber-600">Portfolio</a>
+            <a href="#about" className="text-sm hover:text-amber-600">About</a>
+            <a href="#contact" className="text-sm hover:text-amber-600">Contact</a>
+            <a href="#book" className="ml-2 inline-block">
+              <button className="px-4 py-2 bg-amber-500 text-white rounded-md shadow hover:bg-amber-600">Book a Consult</button>
+            </a>
+          </nav>
+
+          <div className="md:hidden">
+            <button className="px-3 py-2 border rounded">Menu</button>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <main>
+        <section className="relative overflow-hidden">
+          <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+            <div>
+              <motion.h2
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="text-4xl md:text-5xl font-bold leading-tight"
+              >
+                Design made simple. Style made affordable.
+              </motion.h2>
+              <p className="mt-6 text-lg text-neutral-600">Helping homeowners refresh kitchens, baths, and living spaces — and helping sellers get market-ready with smart, budget-friendly design.</p>
+
+              <div className="mt-8 flex gap-4">
+                <a href="#book" className="inline-block">
+                  <button className="px-5 py-3 bg-amber-500 text-white rounded-lg font-medium shadow hover:bg-amber-600">Book a Consultation</button>
+                </a>
+                <a href="#portfolio" className="inline-block">
+                  <button className="px-5 py-3 border rounded-lg font-medium">View Portfolio</button>
+                </a>
+              </div>
+
+              <div className="mt-8 text-sm text-neutral-500">Based in Jacksonville, FL • Virtual sessions available</div>
+            </div>
+
+            <div className="order-first md:order-last">
+              <div className="rounded-xl overflow-hidden shadow-lg border">
+                <img src="https://images.unsplash.com/photo-1505691723518-36a1fbf6d6a5?auto=format&fit=crop&w=1200&q=80" alt="styled living room" className="w-full h-80 object-cover" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Services */}
+        <section id="services" className="max-w-7xl mx-auto px-6 py-14">
+          <div className="text-center">
+            <h3 className="text-3xl font-bold">Services</h3>
+            <p className="mt-3 text-neutral-600">Flexible packages and hourly support for every project size.</p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {services.map((s) => (
+              <Card key={s.title} className="p-0">
+                <CardContent>
+                  <div className="p-6">
+                    <h4 className="text-xl font-semibold">{s.title}</h4>
+                    <div className="mt-2 text-amber-600 font-medium">{s.price} • {s.hours}</div>
+                    <p className="mt-3 text-neutral-600">{s.desc}</p>
+                    <div className="mt-6">
+                      <a href="#book">
+                        <button className="px-4 py-2 bg-amber-500 text-white rounded-md">Select</button>
+                      </a>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <div className="mt-8 text-sm text-neutral-500">Add-on: shopping assistance, extra hours, or digital design bundles available.</div>
+        </section>
+
+        {/* Portfolio */}
+        <section id="portfolio" className="bg-white border-t">
+          <div className="max-w-7xl mx-auto px-6 py-14">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-3xl font-bold">Portfolio</h3>
+                <p className="mt-2 text-neutral-600">Before & afters, selections, and styling for kitchens, bathrooms, and living spaces.</p>
+              </div>
+              <a href="#contact" className="hidden md:inline-block">
+                <button className="px-4 py-2 border rounded">Request a Consultation</button>
+              </a>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Sample cards - replace image URLs with your own before/after photos */}
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div key={i} className="rounded-lg overflow-hidden shadow-sm bg-neutral-100">
+                  <img src={`https://images.unsplash.com/photo-15${i}0?auto=format&fit=crop&w=800&q=60`} alt={`portfolio ${i}`} className="w-full h-56 object-cover" />
+                  <div className="p-4">
+                    <h4 className="font-semibold">Kitchen Refresh</h4>
+                    <p className="text-sm text-neutral-500">Finish selections, layout tweaks, styled for market.</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* About */}
+        <section id="about" className="max-w-7xl mx-auto px-6 py-14">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div>
+              <h3 className="text-3xl font-bold">About Reimagining Spaces Refresh</h3>
+              <p className="mt-4 text-neutral-600">Founded by a seasoned renovator and designer, Reimagining Spaces Refresh brings practical design solutions to homeowners and sellers. We specialize in finish selections for kitchens and baths, quick refreshes, and staging guidance to help your home shine on the market.</p>
+
+              <ul className="mt-6 space-y-3 text-neutral-600">
+                <li>• Portfolio of flips & homeowner projects</li>
+                <li>• Flexible hourly consulting and flat-rate packages</li>
+                <li>• Virtual design sessions available</li>
+              </ul>
+
+              <div className="mt-6">
+                <a href="#contact">
+                  <button className="px-4 py-2 bg-amber-500 text-white rounded-md">Work With Angela</button>
+                </a>
+              </div>
+            </div>
+
+            <div className="rounded-lg overflow-hidden shadow-lg">
+              <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80" alt="about" className="w-full h-96 object-cover" />
+            </div>
+          </div>
+        </section>
+
+        {/* Contact / Booking */}
+        <section id="contact" className="bg-neutral-100">
+          <div className="max-w-4xl mx-auto px-6 py-14">
+            <h3 className="text-2xl font-bold">Let’s Reimagine Your Space</h3>
+            <p className="mt-2 text-neutral-600">Ready to get started? Tell us about your project and we’ll suggest the best next step.</p>
+
+            <form id="contact-form" className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input name="name" placeholder="Full name" className="p-3 rounded border" />
+              <input name="email" placeholder="Email" className="p-3 rounded border" />
+              <input name="phone" placeholder="Phone (optional)" className="p-3 rounded border" />
+              <select name="service" className="p-3 rounded border">
+                <option>Service Interest: Mini Refresh</option>
+                <option>Room Redesign</option>
+                <option>Renovation Selections</option>
+                <option>Pre-Sale Prep</option>
+                <option>Virtual Session</option>
+              </select>
+              <textarea name="message" placeholder="Tell us about your project" className="p-3 rounded border md:col-span-2" rows={5} />
+              <div className="md:col-span-2 flex gap-4 items-center">
+                <button type="submit" className="px-6 py-3 bg-amber-500 text-white rounded-md">Request Consultation</button>
+                <div className="text-sm text-neutral-500">Or email us at <strong>hello@reimaginingspaces.com</strong></div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="bg-white border-t">
+          <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div>
+              <strong>Reimagining Spaces Refresh</strong>
+              <div className="text-sm text-neutral-500">Design for real life, made simple.</div>
+            </div>
+            <div className="text-sm text-neutral-500">© {new Date().getFullYear()} Reimagining Spaces Refresh • Jacksonville, FL</div>
+            <div className="flex gap-3">
+              <a aria-label="Instagram" href="#" className="text-neutral-500 hover:text-amber-600">IG</a>
+              <a aria-label="TikTok" href="#" className="text-neutral-500 hover:text-amber-600">TT</a>
+              <a aria-label="Pinterest" href="#" className="text-neutral-500 hover:text-amber-600">PT</a>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  );
+}
